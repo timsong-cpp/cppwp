@@ -1,0 +1,56 @@
+From 3c1d4d9c82cbd96071752c6ead249b6ecbeb40f2 Mon Sep 17 00:00:00 2001
+From: timsong-cpp <rs2740@gmail.com>
+Date: Mon, 21 Dec 2026 09:51:39 -0600
+Subject: [PATCH] Handle \bigoplus and \oplus
+
+---
+ LaTeXBase.hs   | 2 +-
+ RawDocument.hs | 5 +++--
+ 2 files changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/LaTeXBase.hs b/LaTeXBase.hs
+index 4b12ddc..7989e35 100644
+--- a/LaTeXBase.hs
++++ b/LaTeXBase.hs
+@@ -92,7 +92,7 @@ renderUnit :: LaTeXUnit -> Text
+ renderUnit (TeXRaw t) = t
+ renderUnit (TeXComm "right" _ [(FixArg, [TeXRaw "."])]) = "\\right."
+ renderUnit (TeXComm name ws [])
+-	| name `elem` ["left", "sum", "int", "sin", "cos", "right", "bigl", "bigr", "big", "small", "smaller"] = pack $ "\\" <> name <> ws
++	| name `elem` ["left", "sum", "int", "sin", "cos", "right", "bigl", "bigr", "big", "bigoplus", "oplus", "small", "smaller"] = pack $ "\\" <> name <> ws
+ 	| otherwise = "\\" <> fromString name <> "{}"
+ renderUnit (TeXComm name ws args) = "\\" <> pack (fromString name) <> pack (fromString ws) <> renderArgs args
+ renderUnit (TeXEnv name args c) =
+diff --git a/RawDocument.hs b/RawDocument.hs
+index f12e1eb..066a741 100644
+--- a/RawDocument.hs
++++ b/RawDocument.hs
+@@ -187,6 +187,7 @@ storeCmds =
+ 			"section paragraph subparagraph fi otextup linebreak newpage log " ++
+ 			"textup edef x BnfIndent par leq bot perp Sigma " ++
+ 			"leftmargini BnfInc BnfRest protect caret sum " ++
++			"bigoplus oplus " ++
+ 			"xspace onelineskip textlangle textrangle tilde raggedright = " ++
+ 			"space copyright textregistered textbackslash hsize br Gamma " ++
+ 			"frenchspacing list leftmargin listparindent itemindent itshape relax " ++
+@@ -294,7 +295,7 @@ loadFigure f = unsafePerformIO $ do
+ 		return $ rmIds $ snd $ Text.breakOn "<svg" $ Text.pack svg
+ 	where
+ 		p = Text.unpack $ Text.replace ".pdf" ".dot" f
+-		r = mkRegex "<g id=\"[^\"]*\"" 
++		r = mkRegex "<g id=\"[^\"]*\""
+ 		rmIds = textSubRegex r "<g"
+ 			-- Without rmIds, if a page has more than one figure, it will
+ 			-- have duplicate 'graph1', 'node1', 'edge1' etc ids.
+@@ -501,7 +502,7 @@ parseColspec = \x -> case x of
+ 		    	let (w, rest') = parseWidth (TeXRaw rest : y)
+ 		    	in ColumnSpec (colClass letter) False w : go rest'
+ 		go x = error ("parseColspec: " ++ show x)
+-		
++
+ 		colClass :: Char -> TextAlignment
+ 		colClass x | x `elem` ['l', 'm', 'x'] = AlignLeft
+ 		colClass 'p' = Justify
+-- 
+2.53.0
+

@@ -1,3 +1,4 @@
-htmlgen e91ccb5500bb427e4a19dfb42b2023c2b75783fe
-draft 3c89c0b99f57d02f320aae4c831a0eea5b3f5bb7
-dea493e09999c65d0ae06ae4e75bbffa17aa9a34  htmlgen.patch
+htmlgen 3c1d4d9c82cbd96071752c6ead249b6ecbeb40f2
+draft 0bb6215295753ea8ccf52e37e041fcde58795e6e
+a86cf42bc7ee5f185ccb9bf5eac853de14bb8a63  htmlgen.patch
+d11be652cbb7a7c779a5ad8a5f2c35ee9fecb6ac  htmlgen_code.patch
